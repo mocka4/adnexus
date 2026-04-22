@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AdNexus{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--border:#1e1e2e;
+  --accent:#7c3aed;--accent2:#06b6d4;--text:#e2e2f0;
+  --muted:#6b6b8a;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:56px;position:sticky;top:0;z-index:100}
+nav .logo{font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-0.5px}
+nav .logo span{color:var(--accent)}
+nav .nav-links{display:flex;gap:1.5rem;flex:1}
+nav .nav-links a{color:var(--muted);font-size:.875rem;font-weight:600;transition:color .2s}
+nav .nav-links a:hover{color:#fff;text-decoration:none}
+nav .nav-right{display:flex;align-items:center;gap:1rem}
+nav .badge{background:var(--accent);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:100px;font-weight:600;font-family:'DM Mono',monospace}
+.logout-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.8rem;font-family:'Syne',sans-serif}
+.logout-btn:hover{border-color:var(--accent);color:var(--text)}
+main{flex:1;padding:2rem;max-width:1200px;margin:0 auto;width:100%}
+.page-header{margin-bottom:2rem}
+.page-header h1{font-size:1.75rem;font-weight:800;color:#fff}
+.page-header p{color:var(--muted);font-size:.9rem;margin-top:.25rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.card h2{font-size:1rem;font-weight:600;color:#fff;margin-bottom:1rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem}
+.stat-card .val{font-size:1.75rem;font-weight:800;color:#fff;font-family:'DM Mono',monospace}
+.stat-card .lbl{font-size:.75rem;color:var(--muted);margin-top:.25rem;text-transform:uppercase;letter-spacing:.5px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:8px 18px;border-radius:8px;font-size:.875rem;font-weight:600;cursor:pointer;border:none;font-family:'Syne',sans-serif;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#6d28d9;text-decoration:none}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover{border-color:var(--accent);text-decoration:none}
+.btn-sm{padding:5px 12px;font-size:.78rem}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+table th{text-align:left;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);color:var(--text)}
+table tr:last-child td{border-bottom:none}
+table tr:hover td{background:rgba(255,255,255,.02)}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:600;font-family:'DM Mono',monospace}
+.status-active{background:rgba(16,185,129,.15);color:var(--green)}
+.status-pending{background:rgba(245,158,11,.15);color:var(--yellow)}
+.status-paused,.status-suspended{background:rgba(107,107,138,.15);color:var(--muted)}
+.status-rejected{background:rgba(239,68,68,.15);color:var(--red)}
+.status-approved{background:rgba(16,185,129,.15);color:var(--green)}
+.status-completed{background:rgba(6,182,212,.15);color:var(--accent2)}
+form .field{margin-bottom:1.25rem}
+form label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px}
+form input,form select,form textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:.9rem;font-family:'Syne',sans-serif;outline:none;transition:border-color .2s}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--accent)}
+form select option{background:var(--bg)}
+.error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5;padding:.75rem 1rem;border-radius:8px;font-size:.875rem;margin-bottom:1rem}
+.code-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:'DM Mono',monospace;font-size:.8rem;color:var(--accent2);word-break:break-all;white-space:pre-wrap}
+.section-title{font-size:1rem;font-weight:700;color:#fff;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+{% if session.user_id %}
+<nav>
+  <div class="logo">Ad<span>Nexus</span></div>
+  <div class="nav-links">
+    {% if session.role == 'admin' %}
+      <a href="/admin">Dashboard</a>
+    {% elif session.role == 'publisher' %}
+      <a href="/publisher">My Sites</a>
+    {% else %}
+      <a href="/advertiser">Campaigns</a>
+    {% endif %}
+  </div>
+  <div class="nav-right">
+    <span class="badge">{{ session.role }}</span>
+    <span style="color:var(--muted);font-size:.8rem">{{ session.name }}</span>
+    <form action="/logout" method="get" style="margin:0">
+      <button class="logout-btn" type="submit">Sign out</button>
+    </form>
+  </div>
+</nav>
+{% endif %}
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

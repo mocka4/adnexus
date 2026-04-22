@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}New Campaign — AdNexus{% endblock %}
+{% block content %}
+<div style="max-width:640px">
+  <div class="page-header">
+    <h1>New Campaign</h1>
+    <p>Configure your campaign settings. Your account balance: <strong style="color:var(--green)">${{ "%.2f"|format(user['balance']) }}</strong></p>
+  </div>
+  <div class="card">
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post">
+      <div class="field">
+        <label>Campaign Name</label>
+        <input type="text" name="name" placeholder="e.g. Summer Sale 2025" required>
+      </div>
+      <div class="field">
+        <label>Destination URL</label>
+        <input type="url" name="target_url" placeholder="https://yoursite.com/landing" required>
+      </div>
+      <div class="field">
+        <label>Pricing Model</label>
+        <select name="pricing" id="pricingSelect">
+          <option value="cpc">CPC — Cost Per Click</option>
+          <option value="cpm">CPM — Cost Per 1000 Impressions</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div class="field" id="cpcField">
+          <label>CPC Rate ($ per click)</label>
+          <input type="number" name="cpc" step="0.01" min="0.01" value="0.10">
+        </div>
+        <div class="field" id="cpmField" style="display:none">
+          <label>CPM Rate ($ per 1000 imps)</label>
+          <input type="number" name="cpm" step="0.01" min="0.10" value="1.00">
+        </div>
+        <div class="field">
+          <label>Total Budget ($)</label>
+          <input type="number" name="budget" step="0.01" min="1" placeholder="50.00" required>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Start Date (optional)</label>
+          <input type="date" name="start_date">
+        </div>
+        <div class="field">
+          <label>End Date (optional)</label>
+          <input type="date" name="end_date">
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem">
+        <button type="submit" class="btn btn-primary">Create Campaign</button>
+        <a href="/advertiser" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+document.getElementById('pricingSelect').addEventListener('change', function(){
+  var cpc = document.getElementById('cpcField');
+  var cpm = document.getElementById('cpmField');
+  if(this.value === 'cpm'){cpc.style.display='none';cpm.style.display='block'}
+  else{cpc.style.display='block';cpm.style.display='none'}
+});
+</script>
+{% endblock %}

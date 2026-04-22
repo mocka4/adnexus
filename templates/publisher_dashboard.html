@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Publisher Dashboard — AdNexus{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>My Sites</h1>
+  <p>Register your sites and get embed code to start earning</p>
+</div>
+
+<!-- Add site -->
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Register a New Site</div>
+  <form method="post" action="/publisher/site/new" style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
+    <div class="field" style="margin:0;flex:1;min-width:180px">
+      <label>Site Name</label>
+      <input type="text" name="name" placeholder="My Blog" required>
+    </div>
+    <div class="field" style="margin:0;flex:2;min-width:220px">
+      <label>URL</label>
+      <input type="url" name="url" placeholder="https://myblog.com" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Register Site</button>
+  </form>
+</div>
+
+<!-- Sites list -->
+{% if sites %}
+{% for site in sites %}
+<div class="card" style="margin-bottom:1rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+    <div>
+      <strong>{{ site['name'] }}</strong>
+      <span class="status-badge status-{{ site['status'] }}" style="margin-left:.75rem">{{ site['status'] }}</span>
+      <br><span style="color:var(--muted);font-size:.8rem">{{ site['url'] }}</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <div style="text-align:right">
+        <div style="font-size:1.25rem;font-weight:800;font-family:'DM Mono',monospace;color:var(--green)">${{ "%.2f"|format(site['earnings']) }}</div>
+        <div style="font-size:.7rem;color:var(--muted)">earnings</div>
+      </div>
+      <a href="/publisher/site/{{ site['id'] }}" class="btn btn-secondary btn-sm">Details</a>
+    </div>
+  </div>
+
+  {% if site['status'] == 'approved' %}
+  <div class="section-title" style="font-size:.75rem">Embed Code</div>
+  <div class="code-block">&lt;!-- Place where you want the ad --&gt;
+&lt;div data-adnexus-zone="{{ site['zone_key'] }}"&gt;&lt;/div&gt;
+
+&lt;!-- Add once before &lt;/body&gt; --&gt;
+&lt;script src="{{ request.host_url }}adnexus.js"&gt;&lt;/script&gt;</div>
+  {% else %}
+  <p style="font-size:.8rem;color:var(--yellow)">⏳ Awaiting admin approval before embed code is available.</p>
+  {% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="card" style="text-align:center;padding:3rem">
+  <p style="color:var(--muted)">No sites registered yet. Add your first one above.</p>
+</div>
+{% endif %}
+{% endblock %}

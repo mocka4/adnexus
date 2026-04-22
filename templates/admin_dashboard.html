@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Admin — AdNexus{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Network Overview</h1>
+  <p>Admin control panel</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="val">{{ stats['total_imps'] }}</div>
+    <div class="lbl">Total Impressions</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ stats['total_clicks'] }}</div>
+    <div class="lbl">Total Clicks</div>
+  </div>
+  <div class="stat-card">
+    <div class="val" style="color:var(--accent2)">${{ "%.2f"|format(stats['total_spend']) }}</div>
+    <div class="lbl">Ad Spend</div>
+  </div>
+  <div class="stat-card">
+    <div class="val" style="color:var(--green)">${{ "%.2f"|format(stats['total_pub_earnings']) }}</div>
+    <div class="lbl">Publisher Earnings</div>
+  </div>
+  <div class="stat-card">
+    <div class="val" style="color:var(--yellow)">${{ "%.2f"|format(stats['total_spend'] - stats['total_pub_earnings']) }}</div>
+    <div class="lbl">Network Revenue</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ users|length }}</div>
+    <div class="lbl">Total Users</div>
+  </div>
+</div>
+
+<!-- Pending creatives -->
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Pending Creatives</div>
+  {% set pending_creatives = creatives|selectattr('status','equalto','pending')|list %}
+  {% if pending_creatives %}
+  <table>
+    <thead><tr><th>Preview</th><th>Campaign</th><th>Uploaded</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for cr in pending_creatives %}
+      <tr>
+        <td><img src="/uploads/{{ cr['image_path'] }}" style="height:40px;border-radius:4px"></td>
+        <td>{{ cr['campaign_name'] }}</td>
+        <td style="color:var(--muted);font-size:.8rem">{{ cr['created_at'][:10] }}</td>
+        <td>
+          <form method="post" action="/admin/approve/creative/{{ cr['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="approved">
+            <button class="btn btn-green btn-sm" type="submit">Approve</button>
+          </form>
+          <form method="post" action="/admin/approve/creative/{{ cr['id'] }}" style="display:inline;margin-left:.5rem">
+            <input type="hidden" name="status" value="rejected">
+            <button class="btn btn-red btn-sm" type="submit">Reject</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:1.5rem">No pending creatives.</p>
+  {% endif %}
+</div>
+
+<!-- Pending campaigns -->
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Campaigns</div>
+  <table>
+    <thead><tr><th>Name</th><th>Advertiser</th><th>Budget</th><th>Spent</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for c in campaigns %}
+      <tr>
+        <td><strong>{{ c['name'] }}</strong></td>
+        <td style="color:var(--muted);font-size:.8rem">{{ c['email'] }}</td>
+        <td style="font-family:'DM Mono',monospace">${{ "%.2f"|format(c['budget']) }}</td>
+        <td style="font-family:'DM Mono',monospace">${{ "%.2f"|format(c['spent']) }}</td>
+        <td><span class="status-badge status-{{ c['status'] }}">{{ c['status'] }}</span></td>
+        <td>
+          {% if c['status'] == 'pending' %}
+          <form method="post" action="/admin/approve/campaign/{{ c['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="active">
+            <button class="btn btn-green btn-sm" type="submit">Activate</button>
+          </form>
+          {% elif c['status'] == 'active' %}
+          <form method="post" action="/admin/approve/campaign/{{ c['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="paused">
+            <button class="btn btn-secondary btn-sm" type="submit">Pause</button>
+          </form>
+          {% elif c['status'] == 'paused' %}
+          <form method="post" action="/admin/approve/campaign/{{ c['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="active">
+            <button class="btn btn-green btn-sm" type="submit">Resume</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Sites -->
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Publisher Sites</div>
+  <table>
+    <thead><tr><th>Site</th><th>Publisher</th><th>Earnings</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for s in sites %}
+      <tr>
+        <td><strong>{{ s['name'] }}</strong><br><span style="color:var(--muted);font-size:.75rem">{{ s['url'] }}</span></td>
+        <td style="color:var(--muted);font-size:.8rem">{{ s['email'] }}</td>
+        <td style="font-family:'DM Mono',monospace">${{ "%.2f"|format(s['earnings']) }}</td>
+        <td><span class="status-badge status-{{ s['status'] }}">{{ s['status'] }}</span></td>
+        <td>
+          {% if s['status'] == 'pending' %}
+          <form method="post" action="/admin/approve/site/{{ s['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="approved">
+            <button class="btn btn-green btn-sm" type="submit">Approve</button>
+          </form>
+          <form method="post" action="/admin/approve/site/{{ s['id'] }}" style="display:inline;margin-left:.5rem">
+            <input type="hidden" name="status" value="suspended">
+            <button class="btn btn-red btn-sm" type="submit">Reject</button>
+          </form>
+          {% elif s['status'] == 'approved' %}
+          <form method="post" action="/admin/approve/site/{{ s['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="suspended">
+            <button class="btn btn-red btn-sm" type="submit">Suspend</button>
+          </form>
+          {% elif s['status'] == 'suspended' %}
+          <form method="post" action="/admin/approve/site/{{ s['id'] }}" style="display:inline">
+            <input type="hidden" name="status" value="approved">
+            <button class="btn btn-green btn-sm" type="submit">Restore</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Users -->
+<div class="card">
+  <div class="section-title">Users</div>
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Balance</th><th>Joined</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['name'] or '—' }}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:.8rem">{{ u['email'] }}</td>
+        <td><span class="badge" style="background:{% if u['role']=='admin' %}var(--accent){% elif u['role']=='publisher' %}var(--accent2){% else %}#374151{% endif %}">{{ u['role'] }}</span></td>
+        <td style="font-family:'DM Mono',monospace">${{ "%.2f"|format(u['balance']) }}</td>
+        <td style="color:var(--muted);font-size:.8rem">{{ u['created_at'][:10] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

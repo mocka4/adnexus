@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ site['name'] }} — AdNexus{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+  <div>
+    <h1>{{ site['name'] }}</h1>
+    <p>{{ site['url'] }} &nbsp;·&nbsp; <span class="status-badge status-{{ site['status'] }}">{{ site['status'] }}</span></p>
+  </div>
+  <a href="/publisher" class="btn btn-secondary btn-sm">← Back</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="val" style="color:var(--green)">${{ "%.2f"|format(site['earnings']) }}</div>
+    <div class="lbl">Total Earnings</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ stats['imps'] or 0 }}</div>
+    <div class="lbl">Impressions</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ stats['clicks'] or 0 }}</div>
+    <div class="lbl">Clicks</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ "%.2f"|format((stats['clicks'] / stats['imps'] * 100) if stats['imps'] else 0) }}%</div>
+    <div class="lbl">CTR</div>
+  </div>
+</div>
+
+{% if site['status'] == 'approved' %}
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Embed Code</div>
+  <div class="code-block">&lt;!-- Place where you want the ad --&gt;
+&lt;div data-adnexus-zone="{{ site['zone_key'] }}"&gt;&lt;/div&gt;
+
+&lt;!-- Add once before &lt;/body&gt; --&gt;
+&lt;script src="{{ request.host_url }}adnexus.js"&gt;&lt;/script&gt;</div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="section-title">Daily Impressions (Last 14 Days)</div>
+  {% if daily %}
+  <table>
+    <thead><tr><th>Date</th><th>Impressions</th></tr></thead>
+    <tbody>
+      {% for row in daily %}
+      <tr>
+        <td style="font-family:'DM Mono',monospace">{{ row['day'] }}</td>
+        <td style="font-family:'DM Mono',monospace">{{ row['imps'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:2rem">No impressions yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

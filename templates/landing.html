@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdNexus — Self-Serve Ad Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--surface:#12121a;--border:#1e1e2e;--accent:#7c3aed;--accent2:#06b6d4;--text:#e2e2f0;--muted:#6b6b8a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;border-bottom:1px solid var(--border)}
+.logo{font-size:1.4rem;font-weight:800;color:#fff}.logo span{color:var(--accent)}
+.nav-btns{display:flex;gap:.75rem}
+.btn{padding:8px 20px;border-radius:8px;font-size:.875rem;font-weight:600;cursor:pointer;border:none;font-family:'Syne',sans-serif;text-decoration:none;display:inline-block}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-primary:hover{background:#6d28d9}
+.hero{text-align:center;padding:6rem 2rem 4rem;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,6vw,4rem);font-weight:800;line-height:1.1;margin-bottom:1.25rem}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.1rem;color:var(--muted);line-height:1.7;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;padding:2rem 3rem 5rem;max-width:1100px;margin:0 auto}
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.feature .icon{font-size:1.75rem;margin-bottom:.75rem}
+.feature h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.feature p{font-size:.875rem;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Ad<span>Nexus</span></div>
+  <div class="nav-btns">
+    <a href="/login" class="btn btn-ghost">Sign In</a>
+    <a href="/register" class="btn btn-primary">Get Started</a>
+  </div>
+</nav>
+<section class="hero">
+  <h1>Your own <em>advertising network</em>, from day one</h1>
+  <p>Self-serve ad platform for publishers and advertisers. Drop one script tag into any site and start monetizing — or launch campaigns across the network.</p>
+  <div class="hero-btns">
+    <a href="/register?role=advertiser" class="btn btn-primary">Start Advertising</a>
+    <a href="/register?role=publisher" class="btn btn-ghost">Monetize My Site</a>
+  </div>
+</section>
+<div class="features">
+  <div class="feature">
+    <div class="icon">⚡</div>
+    <h3>One-line embed</h3>
+    <p>Drop a single <code>&lt;div&gt;</code> and one script into any page. Ads load instantly, no iframes, no lag.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🎯</div>
+    <h3>CPC & CPM campaigns</h3>
+    <p>Choose cost-per-click or cost-per-thousand impressions. Set your own rates, budgets and flight dates.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">📊</div>
+    <h3>Live analytics</h3>
+    <p>Impressions, clicks and CTR tracked in real time. Daily breakdowns for publishers, spend curves for advertisers.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🔐</div>
+    <h3>Click fraud protection</h3>
+    <p>IP-based dedup window prevents double-counting and protects advertiser budgets automatically.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🛠️</div>
+    <h3>Admin controls</h3>
+    <p>Approve creatives and sites, manage users, track network-wide revenue — all from one panel.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🚀</div>
+    <h3>Built to scale</h3>
+    <p>Flask + SQLite core, Render-ready. Swap to Postgres when you're ready to grow.</p>
+  </div>
+</div>
+<footer>AdNexus &copy; {{ 2025 }} — Your network, your rules.</footer>
+</body>
+</html>

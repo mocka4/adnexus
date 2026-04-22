@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ campaign['name'] }} — AdNexus{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+  <div>
+    <h1>{{ campaign['name'] }}</h1>
+    <p>
+      <span class="status-badge status-{{ campaign['status'] }}">{{ campaign['status'] }}</span>
+      &nbsp;·&nbsp;
+      <span style="font-family:'DM Mono',monospace;font-size:.8rem;color:var(--muted)">{{ campaign['pricing']|upper }} · ${{ "%.2f"|format(campaign['cpc'] if campaign['pricing']=='cpc' else campaign['cpm']) }}/{{ 'click' if campaign['pricing']=='cpc' else '1k imps' }}</span>
+    </p>
+  </div>
+  <a href="/advertiser" class="btn btn-secondary btn-sm">← Back</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="val">${{ "%.2f"|format(campaign['budget']) }}</div>
+    <div class="lbl">Budget</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">${{ "%.2f"|format(campaign['spent']) }}</div>
+    <div class="lbl">Spent</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">${{ "%.2f"|format(campaign['budget'] - campaign['spent']) }}</div>
+    <div class="lbl">Remaining</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ creatives|length }}</div>
+    <div class="lbl">Creatives</div>
+  </div>
+</div>
+
+<!-- Upload creative -->
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Upload Creative</div>
+  <form method="post" action="/advertiser/campaign/{{ campaign['id'] }}/upload" enctype="multipart/form-data">
+    <div class="grid-2">
+      <div class="field">
+        <label>Image (PNG/JPG/GIF/WebP, max 2MB)</label>
+        <input type="file" name="image" accept="image/*" required>
+      </div>
+      <div class="field">
+        <label>Alt Text</label>
+        <input type="text" name="alt_text" placeholder="Descriptive alt text">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Upload Creative</button>
+  </form>
+  <p style="font-size:.78rem;color:var(--muted);margin-top:.75rem">Creatives require admin approval before serving. Standard sizes: 728×90 (leaderboard), 300×250 (rectangle), 320×50 (mobile).</p>
+</div>
+
+<!-- Creatives table -->
+<div class="card">
+  <div class="section-title">Creatives</div>
+  {% if creatives %}
+  <table>
+    <thead>
+      <tr><th>Preview</th><th>Alt</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for cr in creatives %}
+      {% set s = stats_map.get(cr['id']) %}
+      {% set imps = s['imps'] if s else 0 %}
+      {% set clicks = s['clicks'] if s else 0 %}
+      {% set ctr = (clicks / imps * 100) if imps > 0 else 0 %}
+      <tr>
+        <td><img src="/uploads/{{ cr['image_path'] }}" style="height:40px;border-radius:4px;object-fit:cover"></td>
+        <td style="color:var(--muted);font-size:.8rem">{{ cr['alt_text'] or '—' }}</td>
+        <td style="font-family:'DM Mono',monospace">{{ imps }}</td>
+        <td style="font-family:'DM Mono',monospace">{{ clicks }}</td>
+        <td style="font-family:'DM Mono',monospace">{{ "%.2f"|format(ctr) }}%</td>
+        <td><span class="status-badge status-{{ cr['status'] }}">{{ cr['status'] }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:2rem">No creatives uploaded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

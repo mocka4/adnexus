@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Advertiser Dashboard — AdNexus{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+  <div>
+    <h1>Campaigns</h1>
+    <p>Manage your ad campaigns and creatives</p>
+  </div>
+  <a href="/advertiser/campaign/new" class="btn btn-primary">+ New Campaign</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="val">${{ "%.2f"|format(user['balance']) }}</div>
+    <div class="lbl">Account Balance</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ campaigns|length }}</div>
+    <div class="lbl">Total Campaigns</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ stats['impressions'] or 0 }}</div>
+    <div class="lbl">Total Impressions</div>
+  </div>
+  <div class="stat-card">
+    <div class="val">{{ stats['clicks'] or 0 }}</div>
+    <div class="lbl">Total Clicks</div>
+  </div>
+</div>
+
+<!-- Top up balance -->
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="section-title">Add Funds</div>
+  <form method="post" action="/advertiser/topup" style="display:flex;gap:1rem;align-items:flex-end">
+    <div class="field" style="margin:0;flex:1">
+      <label>Amount (USD)</label>
+      <input type="number" name="amount" min="1" max="10000" step="0.01" placeholder="50.00">
+    </div>
+    <button type="submit" class="btn btn-primary">Top Up</button>
+  </form>
+  <p style="font-size:.78rem;color:var(--muted);margin-top:.75rem">Demo mode: top-up is instant. Integrate Stripe/PayFast for real payments.</p>
+</div>
+
+<div class="card">
+  <div class="section-title">Your Campaigns</div>
+  {% if campaigns %}
+  <table>
+    <thead>
+      <tr>
+        <th>Campaign</th>
+        <th>Pricing</th>
+        <th>Budget</th>
+        <th>Spent</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in campaigns %}
+      <tr>
+        <td><strong>{{ c['name'] }}</strong><br><span style="color:var(--muted);font-size:.75rem">{{ c['target_url'][:40] }}…</span></td>
+        <td><span style="font-family:'DM Mono',monospace;font-size:.8rem;text-transform:uppercase">{{ c['pricing'] }}</span></td>
+        <td style="font-family:'DM Mono',monospace">${{ "%.2f"|format(c['budget']) }}</td>
+        <td style="font-family:'DM Mono',monospace">${{ "%.2f"|format(c['spent']) }}</td>
+        <td><span class="status-badge status-{{ c['status'] }}">{{ c['status'] }}</span></td>
+        <td><a href="/advertiser/campaign/{{ c['id'] }}" class="btn btn-secondary btn-sm">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);text-align:center;padding:2rem">No campaigns yet. <a href="/advertiser/campaign/new">Create your first one →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

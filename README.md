@@ -62,3 +62,5 @@ Once your site is approved by admin, you get a zone key. Add to any page:
 - Add email verification via Flask-Mail
 - Add Stripe for real payment processing
 - Add targeting (geo, device, topic) to the ad serving query
+# adnexus
+# adnexus

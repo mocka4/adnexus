@@ -10,6 +10,12 @@ app.secret_key = os.environ.get("SECRET_KEY", "adnexus-dev-secret-change-me")
 app.config["UPLOAD_FOLDER"] = "uploads"
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2MB
 
+@app.after_request
+def add_cors(response):
+    response.headers['Access-Control-Allow-Origin'] = '*'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+    return response
+
 DB = "adnexus.db"
 ALLOWED_EXT = {"png", "jpg", "jpeg", "gif", "webp"}
 
@@ -469,4 +475,4 @@ def embed_script():
 if __name__ == "__main__":
     os.makedirs("uploads", exist_ok=True)
     init_db()
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5004)

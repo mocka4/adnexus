@@ -469,4 +469,4 @@ def embed_script():
 if __name__ == "__main__":
     os.makedirs("uploads", exist_ok=True)
     init_db()
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)

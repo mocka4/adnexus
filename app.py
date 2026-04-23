@@ -13,12 +13,6 @@ app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2MB
 DB = "adnexus.db"
 ALLOWED_EXT = {"png", "jpg", "jpeg", "gif", "webp"}
 
-@app.after_request
-def add_cors(response):
-    response.headers['Access-Control-Allow-Origin'] = '*'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
-    return response
-
 # ── Database ─────────────────────────────────────────────────────────────────
 
 def get_db():
@@ -475,4 +469,4 @@ def embed_script():
 if __name__ == "__main__":
     os.makedirs("uploads", exist_ok=True)
     init_db()
-    app.run(debug=True, port=5004)
+    app.run(debug=True, port=5000)
